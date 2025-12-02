@@ -31,6 +31,7 @@ def run_shortest_path(graph, source):
 
 # Example graph
 if __name__ == "__main__":
+    # Dijkstra (No Negative Edges)
     # graph = {
     #     0: [(1, 4), (2, 7)],
     #     1: [(3, 5)],
@@ -38,10 +39,18 @@ if __name__ == "__main__":
     #     3: [(4, 1)],
     #     4: []
     # }
+    # Bellman-Ford (Negative Edge, No Cycle)
     graph = {
         0: [(1, 5)],
         1: [(2, -3)],
         2: [(0, 1)]
     }
+
+    #Negative Cycle Detection
+    # graph = {
+    #     0: [(1, 1)],
+    #     1: [(2, -1)],
+    #     2: [(1, -1)]  # creates a cycle: 1 → 2 → 1
+    # }
 
     run_shortest_path(graph, source=0)
